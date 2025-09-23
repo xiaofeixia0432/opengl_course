@@ -1,0 +1,12 @@
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles/OpenGL01.dir
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles/edit_cache.dir
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles/rebuild_cache.dir
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/glad/CMakeFiles/glad.dir
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/glad/CMakeFiles/edit_cache.dir
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/glad/CMakeFiles/rebuild_cache.dir
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/wrapper/CMakeFiles/wrapper.dir
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/wrapper/CMakeFiles/edit_cache.dir
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/wrapper/CMakeFiles/rebuild_cache.dir
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/application/CMakeFiles/application.dir
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/application/CMakeFiles/edit_cache.dir
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/application/CMakeFiles/rebuild_cache.dir

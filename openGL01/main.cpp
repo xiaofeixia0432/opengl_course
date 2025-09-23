@@ -1,0 +1,268 @@
+
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+#include "wrapper/checkError.h"
+#include "application/app.h"
+#include <iostream>
+using namespace std;
+
+
+GLuint vao=0;
+GLuint shaderProgram=0;
+
+// 实现一个响应窗体大小变化的函数 
+void frameBufferSizeCallback(GLFWwindow* window, int width, int height)
+{ 
+    cout << "width:" << width << " height:" << height << endl;
+    // 设置新的视口大小
+    glViewport(0, 0, width, height);
+}
+
+void keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods)
+{
+    cout<<"key:" << key << " scancode:" << scancode << " action:" << action << " mods:" << mods << endl;
+    if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
+        glfwSetWindowShouldClose(window, true); // 设置窗体关闭标志
+}
+
+
+void onResize(int width, int height) {
+    cout << "onResize  width:" << width << " onResize  height:" << height << endl;
+    // 设置新的视口大小
+    GL_CALL(glViewport(0, 0, width, height));
+}
+
+void onKey(int key, int scancode, int action, int mods) {
+    cout<<"onKey key:" << key << ",onKey scancode:" << scancode << " , onKey action:" << action << " , onKey mods:" << mods << endl;
+    if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
+        appInstance->getWindow(); // 设置窗体关闭标志
+}
+
+void prepare() {
+
+    float vertices[] = {
+        // 位置       
+        -0.5f, -0.5f, 0.0f, // 左下角
+         0.5f, -0.5f, 0.0f, // 右下角
+         0.0f,  0.5f, 0.0f  // 顶部
+    };
+ 
+    GLuint vbo=0;
+    // 创建vbo,但是没有分配显存
+    GL_CALL(glGenBuffers(1, &vbo));
+    cout<<"vbo:"<<vbo<<endl;
+    // 绑定vbo
+    GL_CALL(glBindBuffer(GL_ARRAY_BUFFER, vbo));
+    // 分配显存
+    GL_CALL(glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW));
+
+    GLuint vao=0;
+    GL_CALL(glGenVertexArrays(1, &vao));
+    GL_CALL(glBindVertexArray(vao));
+    // 启用顶点属性
+    GL_CALL(glEnableVertexAttribArray(0));
+    // 告诉显卡如何解析显存数据
+    GL_CALL(glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0));
+
+    // 解绑vbo
+    GL_CALL(glBindBuffer(GL_ARRAY_BUFFER, 0));
+    // 解绑vao
+    GL_CALL(glBindVertexArray(0));
+
+
+
+}
+
+void prepareSingleBuffer() {
+    float vertices[] = {
+        // 位置       
+        -0.5f, -0.5f, 0.0f, // 左下角
+         0.5f, -0.5f, 0.0f, // 右下角
+         0.0f,  0.5f, 0.0f  // 顶部
+    };
+    float colors[] = {
+        // 颜色
+        1.0f, 0.0f, 0.0f, // 红色
+        0.0f, 1.0f, 0.0f, // 绿色
+        0.0f, 0.0f, 1.0f  // 蓝色
+    };
+ 
+    GLuint posVbo=0, colorVbo=0;
+    // 创建vbo,但是没有分配显存
+    GL_CALL(glGenBuffers(1, &posVbo));
+    GL_CALL(glGenBuffers(1, &colorVbo));
+    cout<<"posVbo:"<<posVbo<<",colorVbo:"<<colorVbo<<endl;
+    // 绑定位置vbo
+    GL_CALL(glBindBuffer(GL_ARRAY_BUFFER, posVbo));
+    // 分配显存
+    GL_CALL(glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW));
+    
+    GL_CALL(glBindBuffer(GL_ARRAY_BUFFER, colorVbo));
+    GL_CALL(glBufferData(GL_ARRAY_BUFFER, sizeof(colors), colors, GL_STATIC_DRAW));
+
+    GLuint vao=0;
+    GL_CALL(glGenVertexArrays(1, &vao));
+    GL_CALL(glBindVertexArray(vao));
+    // 告诉显卡如何解析显存数据
+    GL_CALL(glBindBuffer(GL_ARRAY_BUFFER, posVbo));
+    GL_CALL(glEnableVertexAttribArray(0));
+    GL_CALL(glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0));
+    GL_CALL(glBindBuffer(GL_ARRAY_BUFFER, colorVbo));
+    GL_CALL(glEnableVertexAttribArray(1));
+    GL_CALL(glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0));
+    GL_CALL(glBindVertexArray(0));
+
+}
+
+
+void prepareInterleavedBuffer() {
+    float vertices[] = {
+        // 位置             // 颜色
+        -0.5f, -0.5f, 0.0f,  1.0f, 0.0f, 0.0f, // 左下角
+         0.5f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f, // 右下角
+         0.0f,  0.5f, 0.0f,  0.0f, 0.0f, 1.0f  // 顶部
+    };
+ 
+    GLuint vbo=0;
+    // 创建vbo,但是没有分配显存
+    GL_CALL(glGenBuffers(1, &vbo));
+    cout<<"vbo:"<<vbo<<endl;
+    // 绑定vbo
+    GL_CALL(glBindBuffer(GL_ARRAY_BUFFER, vbo));
+    // 分配显存
+    GL_CALL(glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW));
+    
+    GL_CALL(glGenVertexArrays(1, &vao));
+    GL_CALL(glBindVertexArray(vao));
+    // 启用顶点属性
+    GL_CALL(glEnableVertexAttribArray(0));
+    // 告诉显卡如何解析显存数据
+    GL_CALL(glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)0));
+    GL_CALL(glEnableVertexAttribArray(1));
+    GL_CALL(glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3 * sizeof(float)))); 
+    // 解绑vbo
+    GL_CALL(glBindBuffer(GL_ARRAY_BUFFER, 0));
+
+    // 解绑vao
+    GL_CALL(glBindVertexArray(0));
+
+}
+
+void prepareShader() {
+    const char* vertexShaderSource = R"(
+        #version 330 core
+        layout(location = 0) in vec3 aPos;
+        void main()
+        {
+            gl_Position = vec4(aPos, 1.0);
+        }
+    )";
+
+    const char* fragmentShaderSource = R"(
+        #version 330 core
+        out vec4 FragColor;
+        void main()
+        {
+            FragColor = vec4(1.0f,0.5f,0.2f, 1.0); // 使用传入的颜色值
+        }
+    )";
+
+    // 编译顶点着色器
+    GLuint vertexShader;
+    GL_CALL(vertexShader = glCreateShader(GL_VERTEX_SHADER));
+    GL_CALL(glShaderSource(vertexShader, 1, &vertexShaderSource, NULL));
+    GL_CALL(glCompileShader(vertexShader));
+    // 检查编译错误
+    int success;
+    char infoLog[1024]={'\0'};
+    GL_CALL(glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &success));
+    if (!success) {
+        GL_CALL(glGetShaderInfoLog(vertexShader, 1024, NULL, infoLog));
+        cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << endl;
+    }
+
+    // 编译片段着色器
+    GLuint fragmentShader;
+    GL_CALL(fragmentShader = glCreateShader(GL_FRAGMENT_SHADER));
+    GL_CALL(glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL));
+    GL_CALL(glCompileShader(fragmentShader));
+    // 检查编译错误
+    GL_CALL(glGetShaderiv(fragmentShader, GL_COMPILE_STATUS, &success));
+    if (!success) {
+        GL_CALL(glGetShaderInfoLog(fragmentShader, 1024, NULL, infoLog));
+        cout << "ERROR::SHADER::FRAGMENT::COMPILATION_FAILED\n" << infoLog << endl;
+    }
+
+    // 链接着色器程序
+    shaderProgram =  0;
+    GL_CALL(shaderProgram = glCreateProgram());
+    GL_CALL(glAttachShader(shaderProgram, vertexShader));
+    GL_CALL(glAttachShader(shaderProgram, fragmentShader));
+    GL_CALL(glLinkProgram(shaderProgram));
+    // 检查链接错误
+    GL_CALL(glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success));
+    if (!success) {
+        GL_CALL(glGetProgramInfoLog(shaderProgram, 1024, NULL, infoLog));
+        cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n" << infoLog << endl;
+    }
+    // 删除着色器对象
+    GL_CALL(glDeleteShader(vertexShader));
+    GL_CALL(glDeleteShader(fragmentShader));
+    // 使用着色器程序
+    GL_CALL(glUseProgram(shaderProgram));
+    
+
+}
+
+
+void render() {
+    // 清除颜色缓冲
+    GL_CALL(glClear(GL_COLOR_BUFFER_BIT));
+    // 使用着色器程序
+    GL_CALL(glUseProgram(shaderProgram));
+    // 绑定VAO
+    GL_CALL(glBindVertexArray(vao));
+    // 绘制三角形
+    GL_CALL(glDrawArrays(GL_TRIANGLES, 0, 3));
+    // 解绑VAO
+    GL_CALL(glBindVertexArray(0));
+}       
+
+
+
+int main(int argc, char** argv)
+{
+    // 1.初始化glwfInit()
+    if(!appInstance->initialize(800, 600)){
+        cout << "Failed to initialize Application" << endl;
+        return -1;
+    }
+    appInstance->setResizeCallback(onResize);
+    appInstance->setKeyCallback(onKey);
+    prepareShader();
+    prepareInterleavedBuffer();
+    // 初始化glad加载所有当前版本的OpenGL函数
+    //  if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+    //     cout << "Failed to initialize GLAD" << endl;
+    //     return -1;
+    // }
+
+    // 注册窗体大小变化回调函数
+    // glfwSetFramebufferSizeCallback(window, frameBufferSizeCallback);
+    // 注册键盘按键回调函数
+    // glfwSetKeyCallback(window, keyCallback);
+
+    // 设置视口
+    GL_CALL(glViewport(0, 0, 800, 600));
+    // 设置清除颜色
+    GL_CALL(glClearColor(0.2f, 0.3f, 0.3f, 1.0f));
+
+    // prepare();
+
+    while (appInstance->update()) {
+        render();
+
+    }
+    appInstance->destroy();
+    return 0;
+}

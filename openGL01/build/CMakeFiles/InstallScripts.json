@@ -1,0 +1,10 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/cmake_install.cmake",
+		"/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/glad/cmake_install.cmake",
+		"/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/wrapper/cmake_install.cmake",
+		"/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/application/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

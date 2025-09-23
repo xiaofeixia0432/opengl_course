@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/OpenGL01.dir/main.cpp.o -o OpenGL01  -Wl,-rpath,/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/glad glad/libglad.dylib wrapper/libwrapper.a application/libapplication.a -lglfw
