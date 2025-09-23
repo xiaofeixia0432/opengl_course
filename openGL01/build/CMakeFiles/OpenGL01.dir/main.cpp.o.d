@@ -1,5 +1,6 @@
 CMakeFiles/OpenGL01.dir/main.cpp.o: \
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/main.cpp \
+  /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/core.h \
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glad/include/glad/glad.h \
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glad/include/KHR/khrplatform.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/stdint.h \
@@ -41,6 +42,7 @@ CMakeFiles/OpenGL01.dir/main.cpp.o: \
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/wrapper/checkError.h \
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/application/app.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/cstdint \
+  /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/shader.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iostream \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/ios \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale \

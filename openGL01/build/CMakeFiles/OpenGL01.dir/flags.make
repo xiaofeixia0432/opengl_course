@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = -DDEBUG
 
-CXX_INCLUDES = -I/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glad/include -I/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/wrapper -I/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/application -I/usr/local/Cellar/glfw/3.4/include -I/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/wrapper/../glad/include -I/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/application/../glad/include
+CXX_INCLUDES = -I/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glad/include -I/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/wrapper -I/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/application -I/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework -I/usr/local/Cellar/glfw/3.4/include -I/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/wrapper/../glad/include -I/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/application/../glad/include -I/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/../wrapper
 
 CXX_FLAGS = -std=gnu++17
 

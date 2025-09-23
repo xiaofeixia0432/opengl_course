@@ -418,6 +418,8 @@ CMakeFiles/OpenGL01.dir/main.cpp.o: /Users/apple/Desktop/project/git/opengl/open
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/application/app.h \
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glad/include/KHR/khrplatform.h \
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glad/include/glad/glad.h \
+  /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/core.h \
+  /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/shader.h \
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/wrapper/checkError.h \
   /usr/local/Cellar/glfw/3.4/include/GLFW/glfw3.h
 
@@ -890,6 +892,8 @@ CMakeFiles/OpenGL01.dir/main.cpp.o: /Users/apple/Desktop/project/git/opengl/open
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__functional/weak_result_type.h:
 
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/shader.h:
+
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/partition.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/iter_move.h:
@@ -1109,6 +1113,8 @@ CMakeFiles/OpenGL01.dir/main.cpp.o: /Users/apple/Desktop/project/git/opengl/open
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__functional/reference_wrapper.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__utility/swap.h:
+
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/core.h:
 
 /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/generate_n.h:
 

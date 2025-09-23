@@ -98,6 +98,7 @@ OpenGL01: CMakeFiles/OpenGL01.dir/build.make
 OpenGL01: glad/libglad.dylib
 OpenGL01: wrapper/libwrapper.a
 OpenGL01: application/libapplication.a
+OpenGL01: glframework/libglframework.a
 OpenGL01: CMakeFiles/OpenGL01.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable OpenGL01"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/OpenGL01.dir/link.txt --verbose=$(VERBOSE)

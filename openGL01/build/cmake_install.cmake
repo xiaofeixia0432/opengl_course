@@ -41,6 +41,7 @@ if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for each subdirectory.
   include("/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/glad/cmake_install.cmake")
   include("/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/wrapper/cmake_install.cmake")
+  include("/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/glframework/cmake_install.cmake")
   include("/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/application/cmake_install.cmake")
 
 endif()

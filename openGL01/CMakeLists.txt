@@ -17,6 +17,8 @@ file(COPY ${ASSETS} DESTINATION ${CMAKE_BINARY_DIR})
 
 add_subdirectory(glad)
 add_subdirectory(wrapper)
+
+add_subdirectory(glframework)
 add_subdirectory(application)
 
 # 搜集当前目录下所有源文件
@@ -26,10 +28,10 @@ aux_source_directory(. SRC_LIST)
 # 本工程主程序文件以及输出程序名称
 add_executable(OpenGL01 ${SRC_LIST})
 
-# 链接glad、wrapper、application静态库和GLFW库
-target_link_libraries(OpenGL01 glad wrapper application ${GLFW_LIBRARIES})
-# 添加glad、wrapper、application和GLFW头文件路径
-target_include_directories(OpenGL01 PRIVATE glad/include wrapper application ${GLFW_INCLUDE_DIRS})
+# 链接glad、wrapper、application、glframework静态库和GLFW库
+target_link_libraries(OpenGL01 glad wrapper application glframework ${GLFW_LIBRARIES})
+# 添加glad、wrapper、application、glframework和GLFW头文件路径
+target_include_directories(OpenGL01 PRIVATE glad/include wrapper application glframework ${GLFW_INCLUDE_DIRS})
 
 
 

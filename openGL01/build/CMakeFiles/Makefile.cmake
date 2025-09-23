@@ -13,6 +13,7 @@ set(CMAKE_MAKEFILE_DEPENDS
   "CMakeFiles/4.0.3/CMakeCXXCompiler.cmake"
   "CMakeFiles/4.0.3/CMakeSystem.cmake"
   "/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glad/CMakeLists.txt"
+  "/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/CMakeLists.txt"
   "/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/wrapper/CMakeLists.txt"
   "/usr/local/share/cmake/Modules/CMakeCInformation.cmake"
   "/usr/local/share/cmake/Modules/CMakeCXXInformation.cmake"
@@ -60,6 +61,7 @@ set(CMAKE_MAKEFILE_PRODUCTS
   "CMakeFiles/CMakeDirectoryInformation.cmake"
   "glad/CMakeFiles/CMakeDirectoryInformation.cmake"
   "wrapper/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "glframework/CMakeFiles/CMakeDirectoryInformation.cmake"
   "application/CMakeFiles/CMakeDirectoryInformation.cmake"
   )
 
@@ -68,5 +70,6 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/OpenGL01.dir/DependInfo.cmake"
   "glad/CMakeFiles/glad.dir/DependInfo.cmake"
   "wrapper/CMakeFiles/wrapper.dir/DependInfo.cmake"
+  "glframework/CMakeFiles/glframework.dir/DependInfo.cmake"
   "application/CMakeFiles/application.dir/DependInfo.cmake"
   )

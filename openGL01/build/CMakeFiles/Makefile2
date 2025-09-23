@@ -66,6 +66,7 @@ CMAKE_BINARY_DIR = /Users/apple/Desktop/project/git/opengl/opengl_course/openGL0
 all: CMakeFiles/OpenGL01.dir/all
 all: glad/all
 all: wrapper/all
+all: glframework/all
 all: application/all
 .PHONY : all
 
@@ -73,12 +74,14 @@ all: application/all
 codegen: CMakeFiles/OpenGL01.dir/codegen
 codegen: glad/codegen
 codegen: wrapper/codegen
+codegen: glframework/codegen
 codegen: application/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
 preinstall: glad/preinstall
 preinstall: wrapper/preinstall
+preinstall: glframework/preinstall
 preinstall: application/preinstall
 .PHONY : preinstall
 
@@ -86,6 +89,7 @@ preinstall: application/preinstall
 clean: CMakeFiles/OpenGL01.dir/clean
 clean: glad/clean
 clean: wrapper/clean
+clean: glframework/clean
 clean: application/clean
 .PHONY : clean
 
@@ -128,6 +132,25 @@ glad/clean: glad/CMakeFiles/glad.dir/clean
 .PHONY : glad/clean
 
 #=============================================================================
+# Directory level rules for directory glframework
+
+# Recursive "all" directory target.
+glframework/all: glframework/CMakeFiles/glframework.dir/all
+.PHONY : glframework/all
+
+# Recursive "codegen" directory target.
+glframework/codegen: glframework/CMakeFiles/glframework.dir/codegen
+.PHONY : glframework/codegen
+
+# Recursive "preinstall" directory target.
+glframework/preinstall:
+.PHONY : glframework/preinstall
+
+# Recursive "clean" directory target.
+glframework/clean: glframework/CMakeFiles/glframework.dir/clean
+.PHONY : glframework/clean
+
+#=============================================================================
 # Directory level rules for directory wrapper
 
 # Recursive "all" directory target.
@@ -152,6 +175,7 @@ wrapper/clean: wrapper/CMakeFiles/wrapper.dir/clean
 # All Build rule for target.
 CMakeFiles/OpenGL01.dir/all: glad/CMakeFiles/glad.dir/all
 CMakeFiles/OpenGL01.dir/all: wrapper/CMakeFiles/wrapper.dir/all
+CMakeFiles/OpenGL01.dir/all: glframework/CMakeFiles/glframework.dir/all
 CMakeFiles/OpenGL01.dir/all: application/CMakeFiles/application.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/OpenGL01.dir/build.make CMakeFiles/OpenGL01.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/OpenGL01.dir/build.make CMakeFiles/OpenGL01.dir/build
@@ -160,7 +184,7 @@ CMakeFiles/OpenGL01.dir/all: application/CMakeFiles/application.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/OpenGL01.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles 8
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles 10
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/OpenGL01.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles 0
 .PHONY : CMakeFiles/OpenGL01.dir/rule
@@ -219,7 +243,7 @@ glad/CMakeFiles/glad.dir/clean:
 wrapper/CMakeFiles/wrapper.dir/all:
 	$(MAKE) $(MAKESILENT) -f wrapper/CMakeFiles/wrapper.dir/build.make wrapper/CMakeFiles/wrapper.dir/depend
 	$(MAKE) $(MAKESILENT) -f wrapper/CMakeFiles/wrapper.dir/build.make wrapper/CMakeFiles/wrapper.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles --progress-num=7,8 "Built target wrapper"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles --progress-num=9,10 "Built target wrapper"
 .PHONY : wrapper/CMakeFiles/wrapper.dir/all
 
 # Build rule for subdir invocation for target.
@@ -236,13 +260,45 @@ wrapper: wrapper/CMakeFiles/wrapper.dir/rule
 # codegen rule for target.
 wrapper/CMakeFiles/wrapper.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f wrapper/CMakeFiles/wrapper.dir/build.make wrapper/CMakeFiles/wrapper.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles --progress-num=7,8 "Finished codegen for target wrapper"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles --progress-num=9,10 "Finished codegen for target wrapper"
 .PHONY : wrapper/CMakeFiles/wrapper.dir/codegen
 
 # clean rule for target.
 wrapper/CMakeFiles/wrapper.dir/clean:
 	$(MAKE) $(MAKESILENT) -f wrapper/CMakeFiles/wrapper.dir/build.make wrapper/CMakeFiles/wrapper.dir/clean
 .PHONY : wrapper/CMakeFiles/wrapper.dir/clean
+
+#=============================================================================
+# Target rules for target glframework/CMakeFiles/glframework.dir
+
+# All Build rule for target.
+glframework/CMakeFiles/glframework.dir/all:
+	$(MAKE) $(MAKESILENT) -f glframework/CMakeFiles/glframework.dir/build.make glframework/CMakeFiles/glframework.dir/depend
+	$(MAKE) $(MAKESILENT) -f glframework/CMakeFiles/glframework.dir/build.make glframework/CMakeFiles/glframework.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles --progress-num=7,8 "Built target glframework"
+.PHONY : glframework/CMakeFiles/glframework.dir/all
+
+# Build rule for subdir invocation for target.
+glframework/CMakeFiles/glframework.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 glframework/CMakeFiles/glframework.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles 0
+.PHONY : glframework/CMakeFiles/glframework.dir/rule
+
+# Convenience name for target.
+glframework: glframework/CMakeFiles/glframework.dir/rule
+.PHONY : glframework
+
+# codegen rule for target.
+glframework/CMakeFiles/glframework.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f glframework/CMakeFiles/glframework.dir/build.make glframework/CMakeFiles/glframework.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles --progress-num=7,8 "Finished codegen for target glframework"
+.PHONY : glframework/CMakeFiles/glframework.dir/codegen
+
+# clean rule for target.
+glframework/CMakeFiles/glframework.dir/clean:
+	$(MAKE) $(MAKESILENT) -f glframework/CMakeFiles/glframework.dir/build.make glframework/CMakeFiles/glframework.dir/clean
+.PHONY : glframework/CMakeFiles/glframework.dir/clean
 
 #=============================================================================
 # Target rules for target application/CMakeFiles/application.dir

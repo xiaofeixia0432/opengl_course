@@ -156,6 +156,19 @@ wrapper/fast:
 .PHONY : wrapper/fast
 
 #=============================================================================
+# Target rules for targets named glframework
+
+# Build rule for target.
+glframework: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 glframework
+.PHONY : glframework
+
+# fast build rule for target.
+glframework/fast:
+	$(MAKE) $(MAKESILENT) -f glframework/CMakeFiles/glframework.dir/build.make glframework/CMakeFiles/glframework.dir/build
+.PHONY : glframework/fast
+
+#=============================================================================
 # Target rules for targets named application
 
 # Build rule for target.
@@ -203,6 +216,7 @@ help:
 	@echo "... OpenGL01"
 	@echo "... application"
 	@echo "... glad"
+	@echo "... glframework"
 	@echo "... wrapper"
 	@echo "... main.o"
 	@echo "... main.i"

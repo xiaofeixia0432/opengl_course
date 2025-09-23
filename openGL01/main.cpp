@@ -1,14 +1,16 @@
 
-#include <glad/glad.h>
-#include <GLFW/glfw3.h>
+#include "glframework/core.h"
 #include "wrapper/checkError.h"
 #include "application/app.h"
+#include "glframework/shader.h"
 #include <iostream>
 using namespace std;
 
 
 GLuint vao=0;
 GLuint shaderProgram=0;
+Shader *shader = nullptr;
+
 
 // 实现一个响应窗体大小变化的函数 
 void frameBufferSizeCallback(GLFWwindow* window, int width, int height)
@@ -149,83 +151,148 @@ void prepareInterleavedBuffer() {
 }
 
 void prepareShader() {
-    const char* vertexShaderSource = R"(
-        #version 330 core
-        layout(location = 0) in vec3 aPos;
-        void main()
-        {
-            gl_Position = vec4(aPos, 1.0);
-        }
-    )";
+    shader = new Shader("assets/shaders/vertex.glsl", "assets/shaders/fragment.glsl");
+    // const char* vertexShaderSource = R"(
+    //     #version 330 core
+    //     layout(location = 0) in vec3 aPos;
+    //     layout(location = 1) in vec3 aColor;
+    //     out vec3 ourColor; // 向片段着色器输出颜色值
+    //     void main()
+    //     {
+    //         gl_Position = vec4(aPos, 1.0);
+    //         ourColor = aColor; // 将输入的颜色传递给片段着色器
+    //     }
+    // )";
 
-    const char* fragmentShaderSource = R"(
-        #version 330 core
-        out vec4 FragColor;
-        void main()
-        {
-            FragColor = vec4(1.0f,0.5f,0.2f, 1.0); // 使用传入的颜色值
-        }
-    )";
+    // const char* fragmentShaderSource = R"(
+    //     #version 330 core
+    //     out vec4 FragColor;
+    //     in vec3 ourColor; // 从顶点着色器接收颜色值
+    //     void main()
+    //     {
+    //         FragColor = vec4(ourColor, 1.0); // 使用传入的颜色值
+    //     }
+    // )";
 
-    // 编译顶点着色器
-    GLuint vertexShader;
-    GL_CALL(vertexShader = glCreateShader(GL_VERTEX_SHADER));
-    GL_CALL(glShaderSource(vertexShader, 1, &vertexShaderSource, NULL));
-    GL_CALL(glCompileShader(vertexShader));
-    // 检查编译错误
-    int success;
-    char infoLog[1024]={'\0'};
-    GL_CALL(glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &success));
-    if (!success) {
-        GL_CALL(glGetShaderInfoLog(vertexShader, 1024, NULL, infoLog));
-        cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << endl;
-    }
+    // // 编译顶点着色器
+    // GLuint vertexShader;
+    // GL_CALL(vertexShader = glCreateShader(GL_VERTEX_SHADER));
+    // GL_CALL(glShaderSource(vertexShader, 1, &vertexShaderSource, NULL));
+    // GL_CALL(glCompileShader(vertexShader));
+    // // 检查编译错误
+    // int success;
+    // char infoLog[1024]={'\0'};
+    // GL_CALL(glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &success));
+    // if (!success) {
+    //     GL_CALL(glGetShaderInfoLog(vertexShader, 1024, NULL, infoLog));
+    //     cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << endl;
+    // }
 
-    // 编译片段着色器
-    GLuint fragmentShader;
-    GL_CALL(fragmentShader = glCreateShader(GL_FRAGMENT_SHADER));
-    GL_CALL(glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL));
-    GL_CALL(glCompileShader(fragmentShader));
-    // 检查编译错误
-    GL_CALL(glGetShaderiv(fragmentShader, GL_COMPILE_STATUS, &success));
-    if (!success) {
-        GL_CALL(glGetShaderInfoLog(fragmentShader, 1024, NULL, infoLog));
-        cout << "ERROR::SHADER::FRAGMENT::COMPILATION_FAILED\n" << infoLog << endl;
-    }
+    // // 编译片段着色器
+    // GLuint fragmentShader;
+    // GL_CALL(fragmentShader = glCreateShader(GL_FRAGMENT_SHADER));
+    // GL_CALL(glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL));
+    // GL_CALL(glCompileShader(fragmentShader));
+    // // 检查编译错误
+    // GL_CALL(glGetShaderiv(fragmentShader, GL_COMPILE_STATUS, &success));
+    // if (!success) {
+    //     GL_CALL(glGetShaderInfoLog(fragmentShader, 1024, NULL, infoLog));
+    //     cout << "ERROR::SHADER::FRAGMENT::COMPILATION_FAILED\n" << infoLog << endl;
+    // }
 
-    // 链接着色器程序
-    shaderProgram =  0;
-    GL_CALL(shaderProgram = glCreateProgram());
-    GL_CALL(glAttachShader(shaderProgram, vertexShader));
-    GL_CALL(glAttachShader(shaderProgram, fragmentShader));
-    GL_CALL(glLinkProgram(shaderProgram));
-    // 检查链接错误
-    GL_CALL(glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success));
-    if (!success) {
-        GL_CALL(glGetProgramInfoLog(shaderProgram, 1024, NULL, infoLog));
-        cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n" << infoLog << endl;
-    }
-    // 删除着色器对象
-    GL_CALL(glDeleteShader(vertexShader));
-    GL_CALL(glDeleteShader(fragmentShader));
-    // 使用着色器程序
-    GL_CALL(glUseProgram(shaderProgram));
+    // // 链接着色器程序
+    // shaderProgram =  0;
+    // GL_CALL(shaderProgram = glCreateProgram());
+    // GL_CALL(glAttachShader(shaderProgram, vertexShader));
+    // GL_CALL(glAttachShader(shaderProgram, fragmentShader));
+    // GL_CALL(glLinkProgram(shaderProgram));
+    // // 检查链接错误
+    // GL_CALL(glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success));
+    // if (!success) {
+    //     GL_CALL(glGetProgramInfoLog(shaderProgram, 1024, NULL, infoLog));
+    //     cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n" << infoLog << endl;
+    // }
+    // // 删除着色器对象
+    // GL_CALL(glDeleteShader(vertexShader));
+    // GL_CALL(glDeleteShader(fragmentShader));
+    // // 使用着色器程序
+    // GL_CALL(glUseProgram(shaderProgram));
     
 
 }
 
+void prepareVAO() {
+
+    float positions[] = {
+        // 位置       
+        -0.5f, -0.5f, 0.0f, // 左下角
+         0.5f, -0.5f, 0.0f, // 右下角
+         0.0f,  0.5f, 0.0f,  // 顶部
+         0.5f,  0.5f, 0.0f,  // 右上角
+    };
+    float colors[] = {
+        // 颜色
+        1.0f, 0.0f, 0.0f, // 红色
+        0.0f, 1.0f, 0.0f, // 绿色
+        0.0f, 0.0f, 1.0f, // 蓝色
+    };
+    unsigned int indices[] = {
+        0, 1, 2,  // 第一个三角形
+        2, 1, 3,  // 第二个三角形
+    };
+    // 创建VBO
+    GLuint posVbo, colorVbo;
+    GL_CALL(glGenBuffers(1, &posVbo));
+    GL_CALL(glBindBuffer(GL_ARRAY_BUFFER, posVbo));
+    GL_CALL(glBufferData(GL_ARRAY_BUFFER, sizeof(positions), positions, GL_STATIC_DRAW));
+    // 创建颜色VBO
+    GL_CALL(glGenBuffers(1, &colorVbo));
+    GL_CALL(glBindBuffer(GL_ARRAY_BUFFER, colorVbo));
+    GL_CALL(glBufferData(GL_ARRAY_BUFFER, sizeof(colors), colors, GL_STATIC_DRAW));
+    // 创建EBO
+    GLuint ebo;
+    GL_CALL(glGenBuffers(1, &ebo));
+    GL_CALL(glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo));
+    GL_CALL(glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW));
+    // 创建VAO
+    GL_CALL(glGenVertexArrays(1, &vao));
+    GL_CALL(glBindVertexArray(vao));
+    // 加入位置信息描述信息
+    GL_CALL(glBindBuffer(GL_ARRAY_BUFFER, posVbo));
+    GL_CALL(glEnableVertexAttribArray(0));
+    GL_CALL(glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0));
+    // 加入颜色信息描述信息
+    GL_CALL(glBindBuffer(GL_ARRAY_BUFFER, colorVbo));
+    GL_CALL(glEnableVertexAttribArray(1));
+    GL_CALL(glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0));
+
+    // 绑定EBO到VAO
+    GL_CALL(glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo));
+    // 解绑VAO
+    GL_CALL(glBindVertexArray(0));
+    // 解绑VBO
+    GL_CALL(glBindBuffer(GL_ARRAY_BUFFER, 0));
+    // 解绑EBO (注意：解绑EBO会导致VAO中的EBO绑定失效)
+    // GL_CALL(glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0));
+
+}
 
 void render() {
     // 清除颜色缓冲
     GL_CALL(glClear(GL_COLOR_BUFFER_BIT));
     // 使用着色器程序
-    GL_CALL(glUseProgram(shaderProgram));
+    // GL_CALL(glUseProgram(shaderProgram));
+    // 绑定当前的program
+    shader->begin();
     // 绑定VAO
     GL_CALL(glBindVertexArray(vao));
     // 绘制三角形
-    GL_CALL(glDrawArrays(GL_TRIANGLES, 0, 3));
+    // GL_CALL(glDrawArrays(GL_TRIANGLES, 0, 3));
+    GL_CALL(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0));
     // 解绑VAO
     GL_CALL(glBindVertexArray(0));
+    // 解绑program
+    shader->end();
 }       
 
 
@@ -240,7 +307,8 @@ int main(int argc, char** argv)
     appInstance->setResizeCallback(onResize);
     appInstance->setKeyCallback(onKey);
     prepareShader();
-    prepareInterleavedBuffer();
+    // prepareInterleavedBuffer();
+    prepareVAO();
     // 初始化glad加载所有当前版本的OpenGL函数
     //  if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
     //     cout << "Failed to initialize GLAD" << endl;
