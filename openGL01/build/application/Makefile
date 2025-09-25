@@ -117,6 +117,20 @@ depend:
 .PHONY : depend
 
 # Convenience name for target.
+application/CMakeFiles/stb_image_impl.dir/rule:
+	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 application/CMakeFiles/stb_image_impl.dir/rule
+.PHONY : application/CMakeFiles/stb_image_impl.dir/rule
+
+# Convenience name for target.
+stb_image_impl: application/CMakeFiles/stb_image_impl.dir/rule
+.PHONY : stb_image_impl
+
+# fast build rule for target.
+stb_image_impl/fast:
+	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build && $(MAKE) $(MAKESILENT) -f application/CMakeFiles/stb_image_impl.dir/build.make application/CMakeFiles/stb_image_impl.dir/build
+.PHONY : stb_image_impl/fast
+
+# Convenience name for target.
 application/CMakeFiles/application.dir/rule:
 	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 application/CMakeFiles/application.dir/rule
 .PHONY : application/CMakeFiles/application.dir/rule
@@ -154,6 +168,30 @@ app.cpp.s:
 	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build && $(MAKE) $(MAKESILENT) -f application/CMakeFiles/application.dir/build.make application/CMakeFiles/application.dir/app.cpp.s
 .PHONY : app.cpp.s
 
+stb_image_impl.o: stb_image_impl.cpp.o
+.PHONY : stb_image_impl.o
+
+# target to build an object file
+stb_image_impl.cpp.o:
+	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build && $(MAKE) $(MAKESILENT) -f application/CMakeFiles/stb_image_impl.dir/build.make application/CMakeFiles/stb_image_impl.dir/stb_image_impl.cpp.o
+.PHONY : stb_image_impl.cpp.o
+
+stb_image_impl.i: stb_image_impl.cpp.i
+.PHONY : stb_image_impl.i
+
+# target to preprocess a source file
+stb_image_impl.cpp.i:
+	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build && $(MAKE) $(MAKESILENT) -f application/CMakeFiles/stb_image_impl.dir/build.make application/CMakeFiles/stb_image_impl.dir/stb_image_impl.cpp.i
+.PHONY : stb_image_impl.cpp.i
+
+stb_image_impl.s: stb_image_impl.cpp.s
+.PHONY : stb_image_impl.s
+
+# target to generate assembly for a file
+stb_image_impl.cpp.s:
+	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build && $(MAKE) $(MAKESILENT) -f application/CMakeFiles/stb_image_impl.dir/build.make application/CMakeFiles/stb_image_impl.dir/stb_image_impl.cpp.s
+.PHONY : stb_image_impl.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -163,9 +201,13 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... application"
+	@echo "... stb_image_impl"
 	@echo "... app.o"
 	@echo "... app.i"
 	@echo "... app.s"
+	@echo "... stb_image_impl.o"
+	@echo "... stb_image_impl.i"
+	@echo "... stb_image_impl.s"
 .PHONY : help
 
 

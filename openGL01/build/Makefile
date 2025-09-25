@@ -169,6 +169,19 @@ glframework/fast:
 .PHONY : glframework/fast
 
 #=============================================================================
+# Target rules for targets named stb_image_impl
+
+# Build rule for target.
+stb_image_impl: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 stb_image_impl
+.PHONY : stb_image_impl
+
+# fast build rule for target.
+stb_image_impl/fast:
+	$(MAKE) $(MAKESILENT) -f application/CMakeFiles/stb_image_impl.dir/build.make application/CMakeFiles/stb_image_impl.dir/build
+.PHONY : stb_image_impl/fast
+
+#=============================================================================
 # Target rules for targets named application
 
 # Build rule for target.
@@ -217,6 +230,7 @@ help:
 	@echo "... application"
 	@echo "... glad"
 	@echo "... glframework"
+	@echo "... stb_image_impl"
 	@echo "... wrapper"
 	@echo "... main.o"
 	@echo "... main.i"

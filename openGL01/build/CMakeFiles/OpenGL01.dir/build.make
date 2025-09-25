@@ -91,9 +91,11 @@ OpenGL01_OBJECTS = \
 "CMakeFiles/OpenGL01.dir/main.cpp.o"
 
 # External object files for target OpenGL01
-OpenGL01_EXTERNAL_OBJECTS =
+OpenGL01_EXTERNAL_OBJECTS = \
+"/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/application/CMakeFiles/stb_image_impl.dir/stb_image_impl.cpp.o"
 
 OpenGL01: CMakeFiles/OpenGL01.dir/main.cpp.o
+OpenGL01: application/CMakeFiles/stb_image_impl.dir/stb_image_impl.cpp.o
 OpenGL01: CMakeFiles/OpenGL01.dir/build.make
 OpenGL01: glad/libglad.dylib
 OpenGL01: wrapper/libwrapper.a

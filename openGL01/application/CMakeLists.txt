@@ -1,3 +1,4 @@
+add_library(stb_image_impl OBJECT stb_image_impl.cpp)
 cmake_minimum_required(VERSION 3.10)
 project(application)
 

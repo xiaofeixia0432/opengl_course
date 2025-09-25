@@ -10,6 +10,7 @@
 /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/glframework/CMakeFiles/glframework.dir
 /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/glframework/CMakeFiles/edit_cache.dir
 /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/glframework/CMakeFiles/rebuild_cache.dir
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/application/CMakeFiles/stb_image_impl.dir
 /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/application/CMakeFiles/application.dir
 /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/application/CMakeFiles/edit_cache.dir
 /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/application/CMakeFiles/rebuild_cache.dir

@@ -71,5 +71,6 @@ set(CMAKE_DEPEND_INFO_FILES
   "glad/CMakeFiles/glad.dir/DependInfo.cmake"
   "wrapper/CMakeFiles/wrapper.dir/DependInfo.cmake"
   "glframework/CMakeFiles/glframework.dir/DependInfo.cmake"
+  "application/CMakeFiles/stb_image_impl.dir/DependInfo.cmake"
   "application/CMakeFiles/application.dir/DependInfo.cmake"
   )

@@ -3,9 +3,10 @@
 #include "wrapper/checkError.h"
 #include "application/app.h"
 #include "glframework/shader.h"
+#include "application/stb_image.h"
+
 #include <iostream>
 using namespace std;
-
 
 GLuint vao=0;
 GLuint shaderProgram=0;
@@ -277,6 +278,34 @@ void prepareVAO() {
 
 }
 
+void prepareTexture() {
+    int width, height, nrChannels;
+    stbi_set_flip_vertically_on_load(true); // 翻转y轴
+    unsigned char *data = stbi_load("assets/textures/moon.jpg", &width, &height, &nrChannels, STBI_rgb_alpha);
+    if (data) {
+        cout << "Loaded texture: width=" << width << ", height=" << height << ", channels=" << nrChannels << endl;
+        GLuint texture;
+        GL_CALL(glGenTextures(1, &texture));
+        GL_CALL(glActiveTexture(GL_TEXTURE0));
+        GL_CALL(glBindTexture(GL_TEXTURE_2D, texture));
+        // 设置纹理参数
+        GL_CALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT));	
+        GL_CALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT));
+        GL_CALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR));
+        GL_CALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR));
+        // 上传纹理数据
+        GL_CALL(glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data));
+        GL_CALL(glGenerateMipmap(GL_TEXTURE_2D));
+        // 解绑纹理
+        GL_CALL(glBindTexture(GL_TEXTURE_2D, 0));
+    } else {
+        cout << "Failed to load texture" << endl;
+    }
+    // 释放图像内存
+    stbi_image_free(data);
+    
+}
+
 void render() {
     // 清除颜色缓冲
     GL_CALL(glClear(GL_COLOR_BUFFER_BIT));
@@ -284,6 +313,8 @@ void render() {
     // GL_CALL(glUseProgram(shaderProgram));
     // 绑定当前的program
     shader->begin();
+    shader->setFloat("time", (float)glfwGetTime());
+    shader->setFloat("speed", 3.0f);
     // 绑定VAO
     GL_CALL(glBindVertexArray(vao));
     // 绘制三角形
@@ -309,6 +340,7 @@ int main(int argc, char** argv)
     prepareShader();
     // prepareInterleavedBuffer();
     prepareVAO();
+    prepareTexture();
     // 初始化glad加载所有当前版本的OpenGL函数
     //  if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
     //     cout << "Failed to initialize GLAD" << endl;

@@ -416,6 +416,7 @@ CMakeFiles/OpenGL01.dir/main.cpp.o: /Users/apple/Desktop/project/git/opengl/open
   /Library/Developer/CommandLineTools/usr/lib/clang/14.0.0/include/stddef.h \
   /Library/Developer/CommandLineTools/usr/lib/clang/14.0.0/include/stdint.h \
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/application/app.h \
+  /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/application/stb_image.h \
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glad/include/KHR/khrplatform.h \
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glad/include/glad/glad.h \
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/core.h \
@@ -425,6 +426,8 @@ CMakeFiles/OpenGL01.dir/main.cpp.o: /Users/apple/Desktop/project/git/opengl/open
 
 
 /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glad/include/KHR/khrplatform.h:
+
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/application/stb_image.h:
 
 /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/application/app.h:
 

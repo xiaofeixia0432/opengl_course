@@ -25,11 +25,13 @@ add_subdirectory(application)
 aux_source_directory(. SRC_LIST)
 
 
+
 # 本工程主程序文件以及输出程序名称
 add_executable(OpenGL01 ${SRC_LIST})
+target_link_libraries(OpenGL01 PRIVATE stb_image_impl)
 
-# 链接glad、wrapper、application、glframework静态库和GLFW库
-target_link_libraries(OpenGL01 glad wrapper application glframework ${GLFW_LIBRARIES})
+# 链接glad、wrapper、application、glframework、stb_image_impl静态库和GLFW库
+target_link_libraries(OpenGL01 PRIVATE glad wrapper application glframework stb_image_impl ${GLFW_LIBRARIES})
 # 添加glad、wrapper、application、glframework和GLFW头文件路径
 target_include_directories(OpenGL01 PRIVATE glad/include wrapper application glframework ${GLFW_INCLUDE_DIRS})
 
