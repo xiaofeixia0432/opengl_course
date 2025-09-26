@@ -421,9 +421,12 @@ CMakeFiles/OpenGL01.dir/main.cpp.o: /Users/apple/Desktop/project/git/opengl/open
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glad/include/glad/glad.h \
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/core.h \
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/shader.h \
+  /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/texture.h \
   /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/wrapper/checkError.h \
   /usr/local/Cellar/glfw/3.4/include/GLFW/glfw3.h
 
+
+/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/texture.h:
 
 /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glad/include/KHR/khrplatform.h:
 

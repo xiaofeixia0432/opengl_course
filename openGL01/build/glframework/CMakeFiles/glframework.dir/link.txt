@@ -1,2 +1,2 @@
-/usr/bin/ar qc libglframework.a CMakeFiles/glframework.dir/shader.cpp.o
+/usr/bin/ar qc libglframework.a CMakeFiles/glframework.dir/shader.cpp.o CMakeFiles/glframework.dir/texture.cpp.o
 /usr/bin/ranlib libglframework.a

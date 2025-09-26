@@ -1,6 +1,8 @@
 file(REMOVE_RECURSE
   "CMakeFiles/glframework.dir/shader.cpp.o"
   "CMakeFiles/glframework.dir/shader.cpp.o.d"
+  "CMakeFiles/glframework.dir/texture.cpp.o"
+  "CMakeFiles/glframework.dir/texture.cpp.o.d"
   "libglframework.a"
   "libglframework.pdb"
 )

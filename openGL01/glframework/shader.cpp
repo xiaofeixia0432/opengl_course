@@ -87,6 +87,11 @@ void Shader::setFloat(const std::string &name, float value) const
     GL_CALL(glUniform1f(glGetUniformLocation(m_program, name.c_str()), value));
 }
 
+void Shader::setInt(const std::string &name, int value) const
+{
+    GL_CALL(glUniform1i(glGetUniformLocation(m_program, name.c_str()), value));
+}
+
 void Shader::setVector3(const std::string &name, float x, float y, float z) const
 {
     GL_CALL(glUniform3f(glGetUniformLocation(m_program, name.c_str()), x, y, z));

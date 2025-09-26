@@ -86,17 +86,33 @@ glframework/CMakeFiles/glframework.dir/shader.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/glframework.dir/shader.cpp.s"
 	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/glframework && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/shader.cpp -o CMakeFiles/glframework.dir/shader.cpp.s
 
+glframework/CMakeFiles/glframework.dir/texture.cpp.o: glframework/CMakeFiles/glframework.dir/flags.make
+glframework/CMakeFiles/glframework.dir/texture.cpp.o: /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/texture.cpp
+glframework/CMakeFiles/glframework.dir/texture.cpp.o: glframework/CMakeFiles/glframework.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object glframework/CMakeFiles/glframework.dir/texture.cpp.o"
+	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/glframework && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT glframework/CMakeFiles/glframework.dir/texture.cpp.o -MF CMakeFiles/glframework.dir/texture.cpp.o.d -o CMakeFiles/glframework.dir/texture.cpp.o -c /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/texture.cpp
+
+glframework/CMakeFiles/glframework.dir/texture.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/glframework.dir/texture.cpp.i"
+	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/glframework && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/texture.cpp > CMakeFiles/glframework.dir/texture.cpp.i
+
+glframework/CMakeFiles/glframework.dir/texture.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/glframework.dir/texture.cpp.s"
+	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/glframework && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/texture.cpp -o CMakeFiles/glframework.dir/texture.cpp.s
+
 # Object files for target glframework
 glframework_OBJECTS = \
-"CMakeFiles/glframework.dir/shader.cpp.o"
+"CMakeFiles/glframework.dir/shader.cpp.o" \
+"CMakeFiles/glframework.dir/texture.cpp.o"
 
 # External object files for target glframework
 glframework_EXTERNAL_OBJECTS =
 
 glframework/libglframework.a: glframework/CMakeFiles/glframework.dir/shader.cpp.o
+glframework/libglframework.a: glframework/CMakeFiles/glframework.dir/texture.cpp.o
 glframework/libglframework.a: glframework/CMakeFiles/glframework.dir/build.make
 glframework/libglframework.a: glframework/CMakeFiles/glframework.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX static library libglframework.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX static library libglframework.a"
 	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/glframework && $(CMAKE_COMMAND) -P CMakeFiles/glframework.dir/cmake_clean_target.cmake
 	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build/glframework && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/glframework.dir/link.txt --verbose=$(VERBOSE)
 

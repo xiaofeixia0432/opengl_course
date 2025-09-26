@@ -154,6 +154,30 @@ shader.cpp.s:
 	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build && $(MAKE) $(MAKESILENT) -f glframework/CMakeFiles/glframework.dir/build.make glframework/CMakeFiles/glframework.dir/shader.cpp.s
 .PHONY : shader.cpp.s
 
+texture.o: texture.cpp.o
+.PHONY : texture.o
+
+# target to build an object file
+texture.cpp.o:
+	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build && $(MAKE) $(MAKESILENT) -f glframework/CMakeFiles/glframework.dir/build.make glframework/CMakeFiles/glframework.dir/texture.cpp.o
+.PHONY : texture.cpp.o
+
+texture.i: texture.cpp.i
+.PHONY : texture.i
+
+# target to preprocess a source file
+texture.cpp.i:
+	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build && $(MAKE) $(MAKESILENT) -f glframework/CMakeFiles/glframework.dir/build.make glframework/CMakeFiles/glframework.dir/texture.cpp.i
+.PHONY : texture.cpp.i
+
+texture.s: texture.cpp.s
+.PHONY : texture.s
+
+# target to generate assembly for a file
+texture.cpp.s:
+	cd /Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/build && $(MAKE) $(MAKESILENT) -f glframework/CMakeFiles/glframework.dir/build.make glframework/CMakeFiles/glframework.dir/texture.cpp.s
+.PHONY : texture.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -166,6 +190,9 @@ help:
 	@echo "... shader.o"
 	@echo "... shader.i"
 	@echo "... shader.s"
+	@echo "... texture.o"
+	@echo "... texture.i"
+	@echo "... texture.s"
 .PHONY : help
 
 

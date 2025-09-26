@@ -1,5 +1,6 @@
 add_library(glframework STATIC
     shader.cpp
+    texture.cpp
 )
 
 target_include_directories(glframework PUBLIC

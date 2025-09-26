@@ -9,6 +9,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/shader.cpp" "glframework/CMakeFiles/glframework.dir/shader.cpp.o" "gcc" "glframework/CMakeFiles/glframework.dir/shader.cpp.o.d"
+  "/Users/apple/Desktop/project/git/opengl/opengl_course/openGL01/glframework/texture.cpp" "glframework/CMakeFiles/glframework.dir/texture.cpp.o" "gcc" "glframework/CMakeFiles/glframework.dir/texture.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.
